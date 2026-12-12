@@ -1,14 +1,24 @@
+import java.util.Arrays;
+
 class Solution {
     public int missingNumber(int[] nums) {
-       int sum = 0;
-        int n = nums.length;
 
-        for(int i= 0; i<n;i++){
-            sum+=nums[i];
+        Arrays.sort(nums);
+
+        int st = 0;
+        int end = nums.length - 1;
+
+        while (st <= end) {
+
+            int mid = st + (end - st) / 2;
+
+            if (nums[mid] == mid) {
+                st = mid + 1;
+            } else {
+                end = mid - 1;
+            }
         }
-         int ActualSum = n*(n+1)/2;
-         return ActualSum - sum;
-   
+
+        return st;
     }
-   
 }
