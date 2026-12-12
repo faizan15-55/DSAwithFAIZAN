@@ -7,7 +7,7 @@ class Solution {
             sum+=nums[i];
         }
          int ActualSum = n*(n+1)/2;
-    return ActualSum - sum;
+         return ActualSum - sum;
    
     }
    
